@@ -1,5 +1,4 @@
 [app]
-
 # App ka naam aur package details
 title = Goal Motivator
 package.name = goalmotivator
