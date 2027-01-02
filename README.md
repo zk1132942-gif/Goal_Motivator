@@ -1,44 +1,40 @@
-from kivy.app import App
-from kivy.uix.boxlayout import BoxLayout
-from kivy.uix.label import Label
-from kivy.uix.button import Button
-from kivy.core.window import Window
 
-Window.clearcolor = (1, 0.85, 0.92, 1)
+# Goal Motivator 🚀
 
+## About the App
 
-class GoalMotivator(App):
+Goal Motivator is a motivational Android application
+designed especially for CSS aspirants and students.
 
-    def build(self):
-        layout = BoxLayout(
-            orientation="vertical",
-            padding=30,
-            spacing=20
-        )
+It helps students stay focused, motivated, and
+consistent in achieving their goals.
 
-        title = Label(
-            text="GOAL MOTIVATOR",
-            font_size=30,
-            color=(0.8, 0, 0.4, 1)
-        )
+## Features
 
-        subtitle = Label(
-            text="Dream Big | Work Hard | Become CSP",
-            font_size=17,
-            color=(0.5, 0, 0.3, 1)
-        )
+- Daily motivational messages
+- English and Urdu motivational content
+- Simple and user-friendly interface
+- New Motivation button
+- Designed for students and CSS aspirants
 
-        start = Button(
-            text="START MY JOURNEY",
-            background_color=(1, 0.2, 0.6, 1),
-            font_size=20
-        )
+## Technologies Used
 
-        layout.add_widget(title)
-        layout.add_widget(subtitle)
-        layout.add_widget(start)
+- Python
+- Kivy
+- Buildozer
+- GitHub Actions
 
-        return layout
+## App Purpose
 
+The main purpose of Goal Motivator is to encourage
+students to work hard, stay positive, and never
+give up on their dreams.
 
-GoalMotivator().run()
+## Developer
+
+Goal Motivator Project
+
+## Version
+
+1.0
+
