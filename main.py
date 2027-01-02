@@ -1,128 +1,139 @@
-
+import random
 from kivy.app import App
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.label import Label
+from kivy.uix.textinput import TextInput
 from kivy.uix.button import Button
-from kivy.metrics import dp, sp
+from kivy.uix.scrollview import ScrollView
 from kivy.core.window import Window
-from kivy.graphics import Color, RoundedRectangle
-import random
+
+# Mobile screen ke mutabiq dark background color
+Window.clearcolor = (0.12, 0.14, 0.18, 1)
+
+QUOTES = [
+    "Har bara maqsad ek chote qadam se shuru hota hai!",
+    "Aaj ki mehnat kal ki kamyabi hai. Lage raho!",
+    "Rukna mana hai, chahe raftar ahista hi kyun na ho.",
+    "Tum kar sakte ho! Bas apne goal par focus rakho.",
+    "Kamyabi unhi ko milti hai jo haar nahi maante."
+]
 
 
 class GoalMotivatorApp(App):
-
     def build(self):
-
         self.title = "Goal Motivator"
 
-        self.messages = [
-            "Never give up on your dreams!\n\nApne khwabon ko kabhi mat chhorain.",
-            "Work hard today for a better tomorrow!\n\nAaj mehnat karein, kal kamyabi milegi.",
-            "Believe in yourself!\n\nKhud par yaqeen rakhein.",
-            "Every small step takes you closer to success!\n\nHar chhota qadam kamyabi ke qareeb lata hai.",
-            "Your future depends on what you do today!\n\nAap ka mustaqbil aaj ki mehnat se banta hai."
-        ]
+        # Main vertical layout
+        main_layout = BoxLayout(orientation='vertical', padding=20, spacing=15)
 
-        root = BoxLayout(
-            orientation="vertical",
-            padding=dp(24),
-            spacing=dp(18)
-        )
-
-        with root.canvas.before:
-            Color(0.06, 0.09, 0.18, 1)
-            self.bg = RoundedRectangle(
-                pos=root.pos,
-                size=root.size,
-                radius=[0]
-            )
-
-        root.bind(
-            pos=self.update_bg,
-            size=self.update_bg
-        )
-
-        title = Label(
-            text="GOAL MOTIVATOR",
-            font_size=sp(27),
+        # Header Title
+        header = Label(
+            text="Goal Motivator",
+            font_size='28sp',
             bold=True,
-            color=(0.35, 0.85, 1, 1),
+            color=(0.2, 0.8, 0.6, 1),
             size_hint_y=None,
-            height=dp(65)
+            height=60
         )
+        main_layout.add_widget(header)
 
-        subtitle = Label(
-            text="Your Dreams. Your Goals. Your Success.",
-            font_size=sp(15),
-            color=(1, 1, 1, 1),
+        # Motivational Quote Box
+        self.quote_label = Label(
+            text=random.choice(QUOTES),
+            font_size='16sp',
+            italic=True,
+            color=(0.9, 0.9, 0.9, 1),
+            halign='center',
+            valign='middle',
             size_hint_y=None,
-            height=dp(45)
+            height=80
         )
+        self.quote_label.bind(size=self.quote_label.setter('text_size'))
+        main_layout.add_widget(self.quote_label)
 
-        heading = Label(
-            text="Daily Motivation",
-            font_size=sp(22),
+        # New Quote Button
+        quote_btn = Button(
+            text="Naya Motivational Quote",
+            font_size='16sp',
+            background_color=(0.2, 0.6, 0.86, 1),
+            background_normal='',
+            size_hint_y=None,
+            height=50
+        )
+        quote_btn.bind(on_press=self.change_quote)
+        main_layout.add_widget(quote_btn)
+
+        # Input Section (Goal likhne ke liye)
+        input_layout = BoxLayout(orientation='horizontal', spacing=10, size_hint_y=None, height=55)
+
+        self.goal_input = TextInput(
+            hint_text="Apna naya goal likhein...",
+            multiline=False,
+            font_size='16sp',
+            padding=[15, 15, 15, 15]
+        )
+        input_layout.add_widget(self.goal_input)
+
+        add_btn = Button(
+            text="Add",
+            font_size='16sp',
             bold=True,
-            color=(1, 0.8, 0.3, 1),
-            size_hint_y=None,
-            height=dp(55)
+            background_color=(0.18, 0.8, 0.44, 1),
+            background_normal='',
+            size_hint_x=None,
+            width=100
         )
+        add_btn.bind(on_press=self.add_goal)
+        input_layout.add_widget(add_btn)
 
-        self.message_label = Label(
-            text=random.choice(self.messages),
-            font_size=sp(19),
+        main_layout.add_widget(input_layout)
+
+        # Goals List (Scrollable)
+        scroll = ScrollView()
+        self.goals_list = BoxLayout(orientation='vertical', spacing=10, size_hint_y=None)
+        self.goals_list.bind(minimum_height=self.goals_list.setter('height'))
+        scroll.add_widget(self.goals_list)
+
+        main_layout.add_widget(scroll)
+
+        return main_layout
+
+    def change_quote(self, instance):
+        self.quote_label.text = random.choice(QUOTES)
+
+    def add_goal(self, instance):
+        goal_text = self.goal_input.text.strip()
+        if not goal_text:
+            return
+
+        # Har goal ke liye ek row
+        goal_row = BoxLayout(orientation='horizontal', spacing=10, size_hint_y=None, height=55)
+
+        goal_label = Label(
+            text=f"• {goal_text}",
+            font_size='17sp',
             color=(1, 1, 1, 1),
-            halign="center",
-            valign="middle"
+            halign='left',
+            valign='middle'
         )
+        goal_label.bind(size=goal_label.setter('text_size'))
+        goal_row.add_widget(goal_label)
 
-        self.message_label.bind(
-            size=lambda instance, value:
-            setattr(instance, "text_size", value)
+        done_btn = Button(
+            text="Done",
+            font_size='14sp',
+            background_color=(0.9, 0.3, 0.24, 1),
+            background_normal='',
+            size_hint_x=None,
+            width=90
         )
+        done_btn.bind(on_press=lambda btn: self.goals_list.remove_widget(goal_row))
+        goal_row.add_widget(done_btn)
 
-        motivation_button = Button(
-            text="NEW MOTIVATION",
-            font_size=sp(17),
-            bold=True,
-            color=(1, 1, 1, 1),
-            background_normal="",
-            background_color=(0.1, 0.45, 0.85, 1),
-            size_hint_y=None,
-            height=dp(58)
-        )
-
-        motivation_button.bind(
-            on_press=self.change_message
-        )
-
-        footer = Label(
-            text="Stay Focused | Keep Working | Never Give Up",
-            font_size=sp(12),
-            color=(0.7, 0.8, 0.9, 1),
-            size_hint_y=None,
-            height=dp(45)
-        )
-
-        root.add_widget(title)
-        root.add_widget(subtitle)
-        root.add_widget(heading)
-        root.add_widget(self.message_label)
-        root.add_widget(motivation_button)
-        root.add_widget(footer)
-
-        return root
-
-    def update_bg(self, instance, value):
-        self.bg.pos = instance.pos
-        self.bg.size = instance.size
-
-    def change_message(self, instance):
-        self.message_label.text = random.choice(
-            self.messages
-        )
+        self.goals_list.add_widget(goal_row)
+        self.goal_input.text = ""
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     GoalMotivatorApp().run()
     
