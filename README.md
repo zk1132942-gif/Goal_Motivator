@@ -1,9 +1,33 @@
-# Goal Motivator
+# Goal Motivator 🚀
 
-A simple and clean Android app built with Python and Kivy to track daily goals and stay motivated.
+Goal Motivator is a motivational Android application
+designed for CSS aspirants and students.
 
 ## Features
-- Add and manage your daily goals
-- Mark goals as done
-- Get instant motivational quotes
-- 
+
+- Daily motivational messages
+- English and Urdu motivation
+- Simple and user-friendly interface
+- New Motivation button
+- Encouragement for CSS aspirants
+
+## Technologies Used
+
+- Python
+- Kivy
+- Buildozer
+- GitHub Actions
+
+## Purpose
+
+The purpose of this application is to motivate
+students to work hard, stay positive, and achieve
+their goals.
+
+## Developer
+
+Goal Motivator Project
+
+## Version
+
+1.0
